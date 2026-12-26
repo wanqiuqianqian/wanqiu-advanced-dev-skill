@@ -2,10 +2,10 @@
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
 [![Agent Skills Standard](https://img.shields.io/badge/Agent%20Skills-Open%20Standard-indigo.svg)](#)
-[![Tech Stack](https://img.shields.io/badge/Stack-Rust%20%7C%20Dart%20%2F%20Flutter%20%7C%20Kotlin%20%2F%20KMP-emerald.svg)](#)
+[![Tech Stack](https://img.shields.io/badge/Stack-C%20%2F%20C%2B%2B%20%7C%20Python%20%7C%20Rust%20%7C%20Dart%20%2F%20Flutter%20%7C%20Kotlin%20%2F%20KMP-emerald.svg)](#)
 
 > **让 AI 编程助手像资深软件工程师一样思考、排障与持续进化。**  
-> 融合 `obra/superpowers`、`anthropics/skills`、`self-improving-agent` 与 `andrej-karpathy-skills` 等 Git 开源社区工程实践，专为 **Rust、Dart/Flutter、Kotlin (Android / KMP)** 全栈与多端开发打造。
+> 融合 `obra/superpowers`、`anthropics/skills`、`self-improving-agent`、`andrej-karpathy-skills` 与 `CppCoreGuidelines` 等 Git 开源社区工程实践，专为 **C / C++、Python、Rust、Dart/Flutter、Kotlin (Android / KMP)** 全栈与多端开发打造。
 
 ---
 
@@ -69,8 +69,15 @@ wanqiu-advanced-dev-skill/
 git clone https://github.com/wanqiuqianqian/wanqiu-advanced-dev-skill.git ~/.claude/skills/wanqiu-advanced-dev-skill
 ```
 
-只用某一种语言时，可单独复制 `skills/` 下对应子目录（如 `skills/senior-rust-dev/`）
-到你的 skills 目录独立安装，不必带上整个仓库。
+只用某一种语言时，可单独复制或软链接 `skills/` 下对应子目录独立安装，
+不必带上整个仓库：
+
+```bash
+# 克隆到临时目录后，按需软链接单个语言技能到 ~/.claude/skills/
+git clone https://github.com/wanqiuqianqian/wanqiu-advanced-dev-skill.git ~/wanqiu-advanced-dev-skill
+ln -s ~/wanqiu-advanced-dev-skill/skills/senior-rust-dev ~/.claude/skills/senior-rust-dev
+ln -s ~/wanqiu-advanced-dev-skill/skills/senior-python-dev ~/.claude/skills/senior-python-dev
+```
 
 ### 方式二：运行成功案例进化脚本
 ```bash
