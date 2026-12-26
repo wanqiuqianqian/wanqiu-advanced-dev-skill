@@ -2,6 +2,15 @@
 
 本项目版本号遵循三段式：小更新递增第三段（如 `1.0.1`），大更新递增第二段（如 `1.1.0`）。
 
+## [1.2.0] - 2026-12-27
+
+### 新增
+- 独立语言开发 Skill 五件套 `skills/`：`senior-python-dev`（Python 3.11+ / uv）、
+  `senior-cpp-dev`（现代 C/C++ / Sanitizers）、`senior-kotlin-dev`（Kotlin / KMP）、
+  `senior-flutter-dev`（Dart / Flutter）、`senior-rust-dev`（Rust / FFI & PyO3），
+  每件可独立安装，单语言任务不依赖总规范。
+- `SKILL.md` 新增 3.6 独立语言 Skill 路由表；README 特性、结构树与安装说明同步。
+
 ## [1.1.0] - 2026-12-27
 
 ### 新增

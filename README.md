@@ -26,6 +26,7 @@
 3. **成功案例自动进化引擎（Auto-Evolution Engine）**：采用「三类捕获（`golden-path` / `error-fix` / `user-correction`）→ 脱敏暂存 → 命中统计 → 人工复核升格 → 溯源回滚」闭环，配套零依赖 CLI 脚本 `scripts/evolve_case.py`。
 4. **Rust / Flutter / Kotlin 多端实战守则**：涵盖 `flutter_rust_bridge` 精确锁版本与零拷贝、Flutter 约束驱动自适应布局、KMP + SKIE Swift 桥接及桌面/iOS 存储沙盒避坑。
 5. **Hooks 确定性硬门禁**：将敏感文件拦截、编辑后自动格式化与交付前测试门禁交给 `.claude/settings.json` 与 Git `pre-commit`，不依赖模型记忆。
+6. **独立语言开发 Skill（`skills/`）**：Python、C/C++、Kotlin、Flutter、Rust 五种语言各一份可独立安装的资深开发 Skill（`senior-python-dev` / `senior-cpp-dev` / `senior-kotlin-dev` / `senior-flutter-dev` / `senior-rust-dev`），单语言任务直接加载对应子 Skill，不依赖总规范。
 
 ---
 
@@ -45,6 +46,12 @@ wanqiu-advanced-dev-skill/
 │   ├── multiplatform-playbook.md             # Rust / Flutter / KMP 多端实战手册
 │   ├── hooks-and-automation.md               # Claude Code Hooks 与 Git 钩子指南
 │   └── issue-resolution-protocol.md          # 十二阶段独立排障与验证协议
+├── skills/                                   # 独立语言开发 Skill（可单独安装）
+│   ├── senior-python-dev/SKILL.md            # Python 3.11+ 资深开发
+│   ├── senior-cpp-dev/SKILL.md               # C / C++ 资深开发
+│   ├── senior-kotlin-dev/SKILL.md            # Kotlin / KMP 资深开发
+│   ├── senior-flutter-dev/SKILL.md           # Dart / Flutter 资深开发
+│   └── senior-rust-dev/SKILL.md              # Rust 资深开发
 ├── scripts/
 │   └── evolve_case.py                        # 零依赖案例检索、命中统计与升格检查脚本
 └── docs/
@@ -61,6 +68,9 @@ wanqiu-advanced-dev-skill/
 # 克隆仓库到全局或项目级 skills 目录
 git clone https://github.com/wanqiuqianqian/wanqiu-advanced-dev-skill.git ~/.claude/skills/wanqiu-advanced-dev-skill
 ```
+
+只用某一种语言时，可单独复制 `skills/` 下对应子目录（如 `skills/senior-rust-dev/`）
+到你的 skills 目录独立安装，不必带上整个仓库。
 
 ### 方式二：运行成功案例进化脚本
 ```bash

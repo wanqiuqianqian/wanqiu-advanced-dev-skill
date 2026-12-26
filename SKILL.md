@@ -111,6 +111,22 @@ description: >-
 
 ---
 
+### 3.6 独立语言 Skill 路由（`skills/`）
+
+每种语言另有可独立安装的资深开发 Skill，单语言任务直接加载对应子 Skill，
+不依赖本总规范；跨语言/多端任务先走本总规范路由，再按需叠加子 Skill。
+子 Skill 与本节守则冲突时，以更严格者为准。
+
+| 语言 | 独立 Skill | 覆盖范围 |
+|------|-----------|----------|
+| Python | [`skills/senior-python-dev/SKILL.md`](skills/senior-python-dev/SKILL.md) | Python 3.11+ 异步后端 / CLI / 数据管线 / PyO3，uv 工程化 |
+| C / C++ | [`skills/senior-cpp-dev/SKILL.md`](skills/senior-cpp-dev/SKILL.md) | 现代 C11/C17 与 C++17/20/23、原生核心、JNI & FFI、Sanitizers |
+| Kotlin | [`skills/senior-kotlin-dev/SKILL.md`](skills/senior-kotlin-dev/SKILL.md) | Android / Compose / KMP / 服务端，结构化并发 |
+| Flutter | [`skills/senior-flutter-dev/SKILL.md`](skills/senior-flutter-dev/SKILL.md) | Dart & Flutter 全端客户端，约束驱动布局与重绘性能 |
+| Rust | [`skills/senior-rust-dev/SKILL.md`](skills/senior-rust-dev/SKILL.md) | 系统核心 / 异步服务端 / FFI & PyO3，所有权与取消安全 |
+
+---
+
 ## 4. 成功案例自动进化引擎（Auto-Evolution Engine）
 
 吸收社区 `self-improving-agent` 与 `Claude-Skills` 的核心教训：**“错误规则会在每次后续会话中复利放大”**，因此进化必须采用 **三分类捕获 → 暂存区沉淀 → 复核升格 → 溯源回滚** 机制。
