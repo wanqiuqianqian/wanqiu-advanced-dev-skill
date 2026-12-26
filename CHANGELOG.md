@@ -1,0 +1,23 @@
+# 更新日志（Changelog）
+
+本项目版本号遵循三段式：小更新递增第三段（如 `1.0.1`），大更新递增第二段（如 `1.1.0`）。
+
+## [1.0.1] - 2026-12-27
+
+### 变更
+- **开源协议由 MIT 改为 CC BY-NC-SA 4.0（署名-非商业性使用-相同方式共享），禁止商用**；
+  此前按 MIT 取得的副本仍适用原条款，新分发一律按新协议。
+- README 徽章、结构树与协议章节同步更新。
+
+### 新增
+- 架构图 `assets/architecture.svg`（内嵌原图），README 新增「架构总览」章节展示。
+- `CONTRIBUTING.md` 贡献指南（含非商用许可约定）。
+- `.gitignore` 与本更新日志。
+
+## [1.0.0] - 2026-12-26
+
+### 新增
+- 初始发布：`SKILL.md` 主规范（模式路由与工程铁律）。
+- `references/` 四件：十二阶段排障协议、多端实战手册、Hooks 与自动化、案例进化模板。
+- `scripts/evolve_case.py` 零依赖案例进化 CLI（search / hit / promote-check / add / deprecate）。
+- `docs/senior-software-dev-all-in-one.md` 单文件完整版。

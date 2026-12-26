@@ -1,11 +1,21 @@
 # wanqiu-advanced-dev-skill
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
 [![Agent Skills Standard](https://img.shields.io/badge/Agent%20Skills-Open%20Standard-indigo.svg)](#)
 [![Tech Stack](https://img.shields.io/badge/Stack-Rust%20%7C%20Dart%20%2F%20Flutter%20%7C%20Kotlin%20%2F%20KMP-emerald.svg)](#)
 
 > **让 AI 编程助手像资深软件工程师一样思考、排障与持续进化。**  
 > 融合 `obra/superpowers`、`anthropics/skills`、`self-improving-agent` 与 `andrej-karpathy-skills` 等 Git 开源社区工程实践，专为 **Rust、Dart/Flutter、Kotlin (Android / KMP)** 全栈与多端开发打造。
+
+---
+
+## 架构总览
+
+![架构总览](assets/architecture.svg)
+
+`SKILL.md` 作为路由与总规范（Router & Constitution），向下分发到多端实战手册、
+十二阶段排障协议与 Hooks 自动化三条支线；所有实战经验经案例进化模板三类捕获、
+人工复核升格后回流主规范，形成自动进化闭环（`hit_count >= 2` 触发升格检查）。
 
 ---
 
@@ -25,7 +35,11 @@
 wanqiu-advanced-dev-skill/
 ├── SKILL.md                                  # 主入口与总规范（Router & Constitution）
 ├── README.md                                 # 仓库介绍与使用指南
-├── LICENSE                                   # MIT 开源协议
+├── LICENSE                                   # CC BY-NC-SA 4.0（禁止商用）
+├── CONTRIBUTING.md                           # 贡献指南
+├── CHANGELOG.md                              # 更新日志
+├── assets/
+│   └── architecture.svg                      # 架构总览图
 ├── references/
 │   ├── case-evolution-template.md            # SCR 成功案例模板与种子案例库
 │   ├── multiplatform-playbook.md             # Rust / Flutter / KMP 多端实战手册
@@ -62,7 +76,7 @@ python3 scripts/evolve_case.py promote-check
 
 ## 贡献指南（Contributing）
 
-欢迎提交 Issue 与 Pull Request 共同完善跨端案例与工程守则：
+欢迎提交 Issue 与 Pull Request 共同完善跨端案例与工程守则，详见 [CONTRIBUTING.md](CONTRIBUTING.md)（贡献即同意按 CC BY-NC-SA 4.0 发布）：
 1. 新增成功案例请严格遵循 `references/case-evolution-template.md` 格式，确保已剥离任何密钥、内部域名与敏感数据（`security_sanitized: true`），并附带真实可复现的验证命令。
 2. 对核心守则的修改请先在 PR 中说明适用边界与反例，经复核后再合入主规范。
 
@@ -70,4 +84,11 @@ python3 scripts/evolve_case.py promote-check
 
 ## 开源协议（License）
 
-本项目基于 [MIT License](LICENSE) 开源。你可以自由使用、修改、分发及用于个人或商业项目，仅需保留原版权声明与许可声明。
+本项目采用 [CC BY-NC-SA 4.0](LICENSE)（署名-非商业性使用-相同方式共享）协议发布，**禁止商用**。
+
+- 你可以自由分享、修改本项目，但必须署名并注明改动；
+- **不得用于任何商业目的**（包括销售、付费服务或以商业优势/金钱补偿为主要目的的使用），商业使用须事先取得版权所有者 QSQ772 的书面许可；
+- 修改后的衍生作品必须以相同协议（CC BY-NC-SA 4.0）发布。
+
+协议全文见 [LICENSE](LICENSE)，法律文本见 https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode 。
+注：本协议自 1.0.1 起替代此前的 MIT 协议；此前按 MIT 取得的副本仍适用原条款。
