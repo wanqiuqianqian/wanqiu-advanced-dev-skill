@@ -18,8 +18,8 @@ description: >-
 | 任务特征 | 执行模式 | 强制门禁 |
 | :--- | :--- | :--- |
 | 单文件局部新增/调整、明确小功能（< 50 行） | **Lite 模式** | 检索历史案例 → 写/改测试 → 外科手术式修改 → 跑通语言门禁 |
-| 跨模块功能、新接口、架构调整、跨端联调 | **Full 模式** | 完整执行 **阶段 1 → 2 → 4 → 4（进化）** |
-| **任何 Bug、功能异常、性能/UI/交互问题或优化需求** | **独立排障协议（P0–P4）** | **自动进入 `references/issue-resolution-protocol.md`（12 阶段全流程）→ 10.修复报告 → 4（进化）** |
+| 跨模块功能、新接口、架构调整、跨端联调 | **Full 模式** | 完整执行 **阶段 1 → 2 → 4 → 第 4 节（进化）** |
+| **任何 Bug、功能异常、性能/UI/交互问题或优化需求** | **独立排障协议（P0–P4）** | **自动进入 `references/issue-resolution-protocol.md`（12 阶段全流程）→ 10.修复报告 → 第 4 节（进化）** |
 
 ---
 
@@ -88,6 +88,26 @@ description: >-
 - **类型与空安全**：优先 `val` 与只读集合；用 `sealed interface` + 穷尽 `when`；**严禁 `!!`**。
 - **KMP 多端与 iOS 互操作**：`commonMain` 优先用「纯接口 + DI」替代复杂 `expect/actual`；iOS 端配合 **SKIE** 桥接 `Flow`/`sealed`；注意 Windows AppData 路径、macOS 沙盒与 iOS Keychain 锁屏权限（详见 `references/multiplatform-playbook.md`）。
 - **交付门禁**：`./gradlew ktlintCheck detekt test`
+
+### 3.4 C / C++（现代 C11/C17 & C++17/20/23 / 原生核心 / JNI & FFI）
+- **RAII 与所有权（C++ Core Guidelines）**：现代 C++ **严禁裸 `new`/`delete`**，独占用 `std::unique_ptr`，共享用 `std::shared_ptr`，非拥有只读视图用 `std::span` / `std::string_view`（严防临时对象销毁导致悬垂引用）；遵循 Rule of Zero。
+- **类型安全与现代 C 守则**：默认 `const` / `constexpr`，用 `std::optional` / `std::variant` / `std::expected` 替代魔法错误码；C 代码所有缓冲区传参必须附带长度（`ptr, len`），显式检查整数溢出与返回值，多资源函数采用单一 `goto cleanup` 退出路径；Release 下 `NDEBUG` 会剥离 `assert()`，关键不变量不可仅靠 `assert()`。
+- **跨语言 ABI 边界**：对外暴露稳定 `extern "C"` 接口，**严禁 C++ 异常跨越 C/JNI/FFI 边界**，由内存分配方提供配套 `free_*` 释放函数。
+- **Sanitizers 组合门禁（严禁带入生产/高权限二进制）**：`ASan + UBSan` 作为日常内存越界/UAF/未定义行为默认测试门禁；`TSan` 单独构建检测数据竞争（不可与 ASan 混链）；`MSan` 需全依赖插桩。
+- **交付门禁**：
+  ```bash
+  clang-format --dry-run --Werror $(git ls-files '*.c' '*.cpp' '*.h' '*.hpp') && cmake --build build-asan && ctest --test-dir build-asan --output-on-failure
+  ```
+
+### 3.5 Python（现代 Python 3.11+ / `uv` + `ruff` + 严格类型 / 异步服务）
+- **现代工具链一体化（`pyproject.toml` + `uv.lock`）**：统一使用 `uv`（`uv add` / `uv run`）管理环境与依赖并提交 `uv.lock`，开发依赖放入 `[dependency-groups]`；推荐 `src/` 布局，独立脚本使用 PEP 723 元数据。
+- **严格类型与数据边界**：全量类型注解并启用 `mypy --strict` / `basedpyright` / `ty`；外部输入与配置校验使用 `Pydantic v2` 或 `@dataclass(frozen=True, slots=True)`；严禁可变默认参数与静默 `Any` 扩散。
+- **异步与并发安全**：优先使用 `asyncio.TaskGroup` 实现结构化并发；严禁在 `async def` 内调用同步阻塞 I/O（如 `requests`、`time.sleep`），须改用异步客户端或 `asyncio.to_thread`；后台 `create_task` 必须保存强引用防止被 GC 静默回收。
+- **安全与异常链**：SQL 必须参数化（严禁 f-string 拼接）；反序列化禁用 `pickle` 与 `yaml.load`（须 `yaml.safe_load`）；重抛异常须使用 `raise ... from err` 保留因果链。
+- **交付门禁**：
+  ```bash
+  uv run ruff format --check && uv run ruff check && uv run pytest
+  ```
 
 ---
 

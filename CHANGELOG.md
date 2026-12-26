@@ -2,6 +2,19 @@
 
 本项目版本号遵循三段式：小更新递增第三段（如 `1.0.1`），大更新递增第二段（如 `1.1.0`）。
 
+## [1.1.0] - 2026-12-27
+
+### 新增
+- `SKILL.md` 与单文件版新增 C/C++（RAII、ABI 边界、ASan/UBSan/TSan 门禁）
+  与 Python（uv/ruff、严格类型、asyncio 结构化并发）工程守则。
+- 案例库新增 `CASE-20261226-005` ~ `010`（C/C++ 悬垂引用、Python asyncio、
+  Rust FFI panic、PyO3 GIL、Compose 重组、NDEBUG/TSan）。
+- hooks 新增 Python（ruff）与 C/C++（clang-format、CMake+ASan ctest）格式化与门禁。
+
+### 变更
+- 仓库所有者用户名由 QSQ772 改为 wanqiuqianqian，README 克隆地址、
+  LICENSE 与 CONTRIBUTING 版权署名同步更新。
+
 ## [1.0.1] - 2026-12-27
 
 ### 变更

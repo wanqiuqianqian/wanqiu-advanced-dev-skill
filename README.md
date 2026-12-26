@@ -59,7 +59,7 @@ wanqiu-advanced-dev-skill/
 ### 方式一：作为 Claude Code / Cursor 模块化 Skill 安装
 ```bash
 # 克隆仓库到全局或项目级 skills 目录
-git clone https://github.com/QSQ772/wanqiu-advanced-dev-skill.git ~/.claude/skills/wanqiu-advanced-dev-skill
+git clone https://github.com/wanqiuqianqian/wanqiu-advanced-dev-skill.git ~/.claude/skills/wanqiu-advanced-dev-skill
 ```
 
 ### 方式二：运行成功案例进化脚本
@@ -87,7 +87,7 @@ python3 scripts/evolve_case.py promote-check
 本项目采用 [CC BY-NC-SA 4.0](LICENSE)（署名-非商业性使用-相同方式共享）协议发布，**禁止商用**。
 
 - 你可以自由分享、修改本项目，但必须署名并注明改动；
-- **不得用于任何商业目的**（包括销售、付费服务或以商业优势/金钱补偿为主要目的的使用），商业使用须事先取得版权所有者 QSQ772 的书面许可；
+- **不得用于任何商业目的**（包括销售、付费服务或以商业优势/金钱补偿为主要目的的使用），商业使用须事先取得版权所有者 wanqiuqianqian 的书面许可；
 - 修改后的衍生作品必须以相同协议（CC BY-NC-SA 4.0）发布。
 
 协议全文见 [LICENSE](LICENSE)，法律文本见 https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode 。

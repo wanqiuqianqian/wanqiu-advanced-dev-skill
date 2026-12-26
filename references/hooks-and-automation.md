@@ -28,7 +28,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 -c \"import json,subprocess,sys; p=json.load(sys.stdin).get('tool_input',{}).get('file_path','');\nif p.endswith('.rs'): subprocess.run(['rustfmt', p], check=False)\nelif p.endswith('.dart'): subprocess.run(['dart', 'format', p], check=False)\nelif p.endswith('.kt') or p.endswith('.kts'): subprocess.run(['./gradlew', 'ktlintFormat', '--quiet'], check=False)\""
+            "command": "python3 -c \"import json,subprocess,sys; p=json.load(sys.stdin).get('tool_input',{}).get('file_path','');\nif p.endswith('.rs'): subprocess.run(['rustfmt', p], check=False)\nelif p.endswith('.dart'): subprocess.run(['dart', 'format', p], check=False)\nelif p.endswith('.py'): subprocess.run(['ruff', 'format', p], check=False)\nelif p.endswith(('.c','.cpp','.cc','.h','.hpp')): subprocess.run(['clang-format', '-i', p], check=False)\nelif p.endswith('.kt') or p.endswith('.kts'): subprocess.run(['./gradlew', 'ktlintFormat', '--quiet'], check=False)\""
           }
         ]
       }
@@ -38,7 +38,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash -c 'set -e; [ -f Cargo.toml ] && cargo clippy --all-targets -- -D warnings && cargo test --quiet; [ -f pubspec.yaml ] && flutter analyze --fatal-infos && flutter test; ([ -f build.gradle.kts ] || [ -f build.gradle ]) && ./gradlew ktlintCheck detekt test --quiet; true'"
+            "command": "bash -c 'set -e; [ -f Cargo.toml ] && cargo clippy --all-targets -- -D warnings && cargo test --quiet; [ -f pubspec.yaml ] && flutter analyze --fatal-infos && flutter test; ([ -f build.gradle.kts ] || [ -f build.gradle ]) && ./gradlew ktlintCheck detekt test --quiet; [ -f CMakeLists.txt ] && [ -d build-asan ] && cmake --build build-asan && ctest --test-dir build-asan --output-on-failure; [ -f pyproject.toml ] && uv run ruff format --check && uv run ruff check && uv run pytest -q; true'"
           }
         ]
       }
@@ -71,6 +71,17 @@ fi
 
 if [ -f "build.gradle.kts" ] || [ -f "build.gradle" ]; then
   ./gradlew ktlintCheck detekt test
+fi
+
+if [ -f "CMakeLists.txt" ] && [ -d "build-asan" ]; then
+  cmake --build build-asan
+  ctest --test-dir build-asan --output-on-failure
+fi
+
+if [ -f "pyproject.toml" ]; then
+  uv run ruff format --check
+  uv run ruff check
+  uv run pytest
 fi
 ```
 

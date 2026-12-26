@@ -67,6 +67,18 @@ description: >-
 - **KMP 多端与 iOS 互操作**：`commonMain` 优先用「纯接口 + DI（如 Koin）」替代复杂 `expect/actual`，切勿强行包装差异巨大的原生 SDK；iOS 端配合 **SKIE** 桥接 `Flow`/`sealed`；注意 Windows AppData 路径（防升级丢数据）、macOS 沙盒权限与 iOS Keychain 锁屏访问属性。
 - **交付门禁**：`./gradlew ktlintCheck detekt test`
 
+### 2.5 C / C++（现代 C11/C17 & C++17/20/23 / 原生核心 / FFI）
+- **RAII 与所有权（C++ Core Guidelines）**：现代 C++ 严禁裸 `new`/`delete`，独占用 `std::unique_ptr`，共享用 `std::shared_ptr`，非拥有只读视图用 `std::span` / `std::string_view`（严防临时对象销毁导致悬垂引用）；遵循 Rule of Zero。
+- **现代 C 守则与异常边界**：C 缓冲区传参必须附带长度（`ptr, len`），显式检查整数溢出与返回值，采用单一 `goto cleanup` 退出；Release 下 `NDEBUG` 会剥离 `assert()`，关键不变量不可仅靠 `assert()`；`extern "C"` 边界严禁跨出 C++ 异常，由分配方提供 `free_*`。
+- **Sanitizers 门禁（严禁带入生产二进制）**：CI 默认开启 `ASan + UBSan`；`TSan` 单独构建测并发；`MSan` 需全依赖插桩。
+- **交付门禁**：`clang-format --dry-run --Werror` + `cmake --build build-asan && ctest --test-dir build-asan --output-on-failure`
+
+### 2.6 Python（现代 Python 3.11+ / `uv` + `ruff` + 严格类型 / 异步服务）
+- **现代工具链一体化**：统一使用 `uv`（`uv add` / `uv run`）管理依赖并提交 `uv.lock`，`pyproject.toml` 单文件配置，`src/` 布局。
+- **严格类型与数据边界**：全量类型注解（`mypy --strict` / `basedpyright` / `ty`），外部校验用 `Pydantic v2` 或 `@dataclass(frozen=True, slots=True)`，禁用可变默认参数。
+- **异步与安全**：结构化并发优先 `asyncio.TaskGroup`，禁在 `async def` 中调用同步阻塞 I/O（用 `asyncio.to_thread` 或异步客户端），后台 `create_task` 须保存强引用；参数化 SQL，禁用 `pickle` 与 `yaml.load`。
+- **交付门禁**：`uv run ruff format --check && uv run ruff check && uv run pytest`
+
 ---
 
 ## 第三部分：十二阶段独立排障与验证协议
@@ -123,11 +135,17 @@ rollback_note: "回退说明"
 ```
 - **问题指纹 / 根因分析 / 已验证解法 / 适用边界与反例 / 确定性验证命令**
 
-### 5.2 种子案例精选
-- **`CASE-20261226-001`（Rust 异步取消安全）**：`tokio::select!` 分支就绪会 Drop 其余未完成 Future，导致非 Cancellation-Safe 读取丢数据；解法为移出非取消安全读取或用 `CancellationToken` + `tokio::pin!`，并用高并发取消测试锁定。
-- **`CASE-20261226-002`（Flutter 列表掉帧与流泄漏）**：`build()` 内做数据转换导致掉帧、未取消 `StreamSubscription` 导致 `setState() after dispose()`；解法为转换前置、`const` 子树、`RepaintBoundary` + `ValueKey`，并在 `dispose()` 统一释放且异步回调检查 `mounted`。
-- **`CASE-20261226-003`（Kotlin 协程取消信号吞没）**：`runCatching` 或 `catch (e: Exception)` 吞掉 `CancellationException` 导致任务无法取消；解法为显式 `if (e is CancellationException) throw e` 并禁用 `GlobalScope`。
-- **`CASE-20261226-004`（KMP / Rust FFI 跨端边界）**：强行用统一 Adapter 包装差异巨大的原生 SDK 会泄漏平台语义；解法为纯业务逻辑收拢至 `commonMain` / Rust Core，优先用纯跨平台实现或「纯接口 + DI」，并保持数据契约向后兼容。
+### 5.2 种子案例精选（完整版见 `references/case-evolution-template.md`）
+- **`CASE-20261226-001`（Rust 异步取消安全）**：`tokio::select!` 分支就绪会 Drop 其余未完成 Future，导致非 Cancellation-Safe 读取丢数据；解法为移出非取消安全读取或用 `CancellationToken` + `tokio::pin!`。
+- **`CASE-20261226-002`（Flutter 列表掉帧与流泄漏）**：`build()` 内数据转换与未取消 `StreamSubscription` 导致卡顿和 `setState() after dispose()`；解法为转换前置、`const` 子树、`RepaintBoundary` + `ValueKey`，并在 `dispose()` 释放。
+- **`CASE-20261226-003`（Kotlin 协程取消信号吞没）**：`runCatching` / `catch (e: Exception)` 吞掉 `CancellationException`；解法为显式重抛 `CancellationException` 并禁用 `GlobalScope`。
+- **`CASE-20261226-004`（KMP / Rust FFI 跨端边界）**：强行包装差异巨大的原生 SDK 会泄漏平台语义；解法为纯逻辑收拢至 `commonMain` / Rust Core，优先「纯接口 + DI」。
+- **`CASE-20261226-005`（C/C++ `string_view` 悬垂与 FFI 释放错配）**：返回局部 `string_view` 与跨 CRT 堆 `free` 导致 Release 崩溃；解法为返回拥有所有权类型、`extern "C"` 配对 `free_*` 与 `ASan+UBSan`。
+- **`CASE-20261226-006`（Python `asyncio` 阻塞与 Task 被 GC）**：同步 I/O 卡死事件循环、未持有引用的 `create_task` 被静默回收；解法为 `to_thread`、`TaskGroup` 与集合强引用。
+- **`CASE-20261226-007`（Rust FFI `catch_unwind` 与 `panic = "abort"`）**：`panic = "abort"` 使 `catch_unwind` 退化为死代码；解法为设为 `panic = "unwind"` 并返回状态码。
+- **`CASE-20261226-008`（Python + Rust `PyO3` 热点释放 GIL）**：95% 保持 Python，热点下沉 Rust + `allow_threads` + `rayon` 并行，边界走零拷贝视图。
+- **`CASE-20261226-009`（Compose 裸 `List<T>` 无效重组）**：`UiState` 暴露标准 `List<T>` 破坏稳定性；解法为 UI 层用 `@Immutable` + `PersistentList<T>`。
+- **`CASE-20261226-010`（C/C++ `NDEBUG` 与 `TSan` 隔离）**：Release 剥离 `assert()` 且 `ASan` 不测数据竞争；解法为显式 `if` 校验并独立运行 `TSan` 构建。
 
 ---
 
