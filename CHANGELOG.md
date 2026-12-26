@@ -2,6 +2,18 @@
 
 本项目版本号遵循三段式：小更新递增第三段（如 `1.0.1`），大更新递增第二段（如 `1.1.0`）。
 
+## [1.3.0] - 2026-12-27
+
+### 变更
+- 仓库目录按根目录平铺重组：主技能移入 `senior-software-dev/`
+  （`SKILL.md` + `references/` + `scripts/`），五种独立语言 Skill 移到根目录
+  `senior-rust-dev/`、`senior-flutter-dev/`、`senior-kotlin-dev/`、
+  `senior-cpp-dev/`、`senior-python-dev/`，单文件合集版移到根目录
+  `senior-software-dev-all-in-one.md`；旧路径 `skills/`、`docs/`、根目录
+  `SKILL.md`/`references/`/`scripts/` 已删除。
+- README 结构树与软链接装法、主技能 3.6 路由链接、CONTRIBUTING 路径同步新结构。
+  协议仍为 CC BY-NC-SA 4.0 禁止商用，未动。
+
 ## [1.2.1] - 2026-12-27
 
 ### 变更

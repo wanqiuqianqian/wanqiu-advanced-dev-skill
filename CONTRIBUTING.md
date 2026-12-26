@@ -11,12 +11,12 @@
 
 ## 可以贡献什么
 
-1. **成功案例**：按 `references/case-evolution-template.md` 的格式新增案例，
+1. **成功案例**：按 `senior-software-dev/references/case-evolution-template.md` 的格式新增案例，
    必须脱敏（`security_sanitized: true`），剥离密钥、内部域名、账号与敏感数据，
    并附真实可复现的验证命令。
-2. **工程守则**：对 `SKILL.md` 与 `references/` 的修改，请在 PR 中说明
+2. **工程守则**：对 `senior-software-dev/SKILL.md` 与 `senior-software-dev/references/` 的修改，请在 PR 中说明
    适用边界、反例与验证方式，经复核后再合入主规范。
-3. **脚本**：`scripts/evolve_case.py` 保持零依赖（仅 Python 标准库），
+3. **脚本**：`senior-software-dev/scripts/evolve_case.py` 保持零依赖（仅 Python 标准库），
    改动须附可复现的命令示例并实测通过。
 
 ## 提交流程
@@ -25,8 +25,8 @@
 2. 小步提交：一件事一个 PR，标题说清改了什么。
 3. 本地自查：
    - 文档链接与仓库结构树保持一致；
-   - `python3 scripts/evolve_case.py --help` 能正常运行；
-   - 新增案例能被 `python3 scripts/evolve_case.py search` 检索到。
+   - `python3 senior-software-dev/scripts/evolve_case.py --help` 能正常运行；
+   - 新增案例能被 `python3 senior-software-dev/scripts/evolve_case.py search` 检索到。
 4. 发起 PR，说明改动范围、验证结果与未验证项。
 
 ## 行为准则
